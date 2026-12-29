@@ -1,0 +1,37 @@
+/* Framer's gallery spring (mass 1, stiffness 200, damping 30).
+   Its displacement follows 2 exp(-10t) − exp(-20t). */
+#home-eye-path {
+  --eye-spring:linear(0, .0091 1.25%, .03286 2.5%, .06718 3.75%, .10869 5%, .15482 6.25%, .20357 7.5%, .25343 8.75%, .30324 10%, .39958 12.5%, .48833 15%, .56762 17.5%, .63697 20%, .69673 22.5%, .74765 25%, .82678 30%, .88208 35%, .92014 40%, .94610 45%, .96370 50%, .98361 60%, .99262 70%, .99668 80%, .99850 90%, 1);
+}
+#home-eye-path .eye-entrance {
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s var(--eye-spring) .1s, transform .8s var(--eye-spring) .1s;
+}
+#home-eye-path.eye-visible .eye-entrance,
+#home-eye-path:focus .eye-entrance {opacity:1;transform:none}
+#home-eye-path .ep-cover {width:100%;height:100%;aspect-ratio:4/3}
+#home-eye-path .ep-path img {display:block;width:100%;height:auto;aspect-ratio:1}
+#home-eye-path:not(.eye-playing) .ep-iris {animation-play-state:paused}
+#home-eye-path .ep-path img[hidden] {display:none!important}
+#home-eye-path [data-framer-name="Overlay"] {opacity:0;transition:opacity .8s var(--eye-spring)}
+#home-eye-path .eye-zoom {transition:transform .8s var(--eye-spring)}
+@media (min-width:1200px) and (hover:hover) {
+  #main #works #home-eye-path:hover .eye-entrance > [data-framer-name="Default"] {border-radius:6px!important}
+  #home-eye-path:is(:hover,:focus-visible) [data-framer-name="Overlay"] {opacity:1}
+  #home-eye-path:is(:hover,:focus-visible) .eye-zoom {transform:scale(1.1)}
+}
+@media (prefers-reduced-motion:reduce) {
+  #home-eye-path .eye-entrance {opacity:1;transform:none;transition:none}
+  #home-eye-path [data-framer-name="Overlay"],#home-eye-path .eye-zoom {transition:none}
+  #home-eye-path:is(:hover,:focus-visible) .eye-zoom {transform:none}
+}
+
+/* Ask Framer for the next two projects as the preceding row approaches.
+   Keep its loading indicator outside the card artwork. */
+#works .framer-16xmg5m:not(:has(#home-eye-path)) .framer-8f4rrb-container {
+  bottom: 54%;
+  visibility: hidden;
+}
+#works .framer-16xmg5m:not(:has(#home-eye-path)) > a[data-case-link="projects/giftly.html"] {
+  visibility: hidden;
+}

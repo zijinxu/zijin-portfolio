@@ -1,0 +1,62 @@
+/* Shared photography, artwork, and the two-layer Framer thumbnails. */
+:root{--art-radius:18px}
+html body img:not(:where(#visual-work *)),html body main img.inlineArt,
+html body .st-hero .st-cover img:not(:where(#visual-work *)),html body .tiles a.tile .photo img:not(:where(#visual-work *)),
+html body .vw-also .thumb img:not(:where(#visual-work *)),html body #main img:not(:where(#visual-work *)){
+  border-radius:var(--art-radius)!important;
+}
+#main [data-framer-name="Image wrapper"],
+#main [data-framer-name="Image wrapper"] :has(>[data-framer-background-image-wrapper]),
+#main [data-framer-name="Image"]:has(img):not(:where(#visual-work *)),#main [data-framer-name^="Image 0"]:has(img):not(:where(#visual-work *)),
+#main [data-framer-name$=" cover"]:has(img):not(:where(#visual-work *)),
+#main #works a [data-framer-name="Wrapper"]:has(img):not(:where(#visual-work *)),
+#main #works a [data-framer-name="Overlay"],
+#main #works a [data-framer-name="Wrapper"]:has(img)>div,
+#main #works a [data-framer-name="Wrapper"] [data-framer-background-image-wrapper],
+#main [data-framer-background-image-wrapper]:has(>img):not(:where(#visual-work *)){
+  border-radius:var(--art-radius)!important;
+}
+#main #works a [data-framer-name="Wrapper"]:has(img):not(:where(#visual-work *)),#main [data-framer-name$=" cover"]:has(img):not(:where(#visual-work *)),
+#main [data-framer-name="Image wrapper"] :has(>[data-framer-background-image-wrapper]){
+  overflow:hidden!important;
+}
+#main #works a :is([data-framer-name="Default"],[data-framer-name="Hover"]):has([data-framer-name="Wrapper"] img){border-radius:calc(var(--art-radius) + 8px)!important}
+html body.home .tiles .tile .photo,body.theme-visual .vw-also a .thumb{
+  display:grid;align-items:center;justify-items:center;aspect-ratio:4/3;
+  width:100%;overflow:visible;background:none;min-width:0;
+}
+html body.home .tiles .tile .photo img,html body.theme-visual .vw-also .thumb img{
+  display:block;height:auto;width:100%;max-height:100%;max-width:100%;object-fit:contain;aspect-ratio:auto;
+}
+html body.home .tiles a.tile .photo img,html body.theme-visual .vw-also .thumb img{
+  width:min(100%,var(--fit-width,100%));height:auto;
+}
+body .visual-cover{margin:clamp(24px,3vw,40px) 0 0;width:100%}
+body .visual-cover img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+html:has(body.theme-visual){scroll-padding-top:0}
+body.theme-visual .vw-project{scroll-margin-top:0}
+html.dot-active{background:#fff}
+@media(any-pointer:fine){
+  html.dot-active,html.dot-active body,html.dot-active body *,html.dot-active body *::before,html.dot-active body *::after{cursor:none!important}
+}
+#case-pointer{width:26px;height:26px;pointer-events:none;position:fixed;top:0;left:0;z-index:2147483646;border-radius:50%;background:white;mix-blend-mode:difference;will-change:transform}
+#case-pointer[hidden]{display:none}
+@supports not (mix-blend-mode:difference){#case-pointer{background:#000}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .site-header nav a,.st-hero .back,.vw-intro .back,.vw-index a,body>footer>a:not(.brand){
+  transition:color .23s ease,background-size .3s cubic-bezier(.2,.7,.2,1);
+  background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:left bottom;
+ }
+ .site-header nav a:hover,.st-hero .back:hover,.vw-intro .back:hover,.vw-index a:hover,body>footer>a:not(.brand):hover{
+  text-decoration:none;background-size:100% 1px;
+ }
+ .st .next a span,.theme-visual .next a span{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .st .next a:hover span,.theme-visual .next a:hover span{transform:translate(3px,-3px)}
+ .home .tiles a.tile .photo,.vw-also a .thumb{transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+ .home .tiles a.tile:hover .photo,.vw-also a:hover .thumb{transform:translateY(-4px)}
+}
+@media(max-width:620px){:root{--art-radius:12px}}
+@media print{#case-pointer{display:none!important}}
+
+/* Contain the off-screen Framer slide track without changing its internal scroll. */
+body>#main:has(#visual-work){overflow-x:clip}

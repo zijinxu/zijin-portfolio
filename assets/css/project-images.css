@@ -1,0 +1,76 @@
+/* The two source screenshots each contain white margins above and below the cards. */
+.st.theme-beea .program-shot{overflow:hidden}
+.st.theme-beea .program-shot img.inlineArt{margin-block:-6.6% -16.2%}
+/* Available space below both sticky navigation bars. The source art is never cropped. */
+body.st main {
+  --art-gap:clamp(18px,2.2vw,32px);
+  --caption-gap:12px;
+  --board-height:clamp(480px,68svh,664px);
+  --pair-height:clamp(458px,65svh,590px);
+  --screen-height:clamp(410px,59svh,512px);
+}
+.st main .st-wrap>.plate:has(>img.inlineArt),.st main .extraBoard.inlineSection>figure:has(>img.inlineArt){
+  width:min(100%,1040px,calc(var(--board-height)*var(--art-ratio)));
+  margin-inline:auto;
+}
+.st main .extraBoard.inlineSection>figure:has(>img.inlineArt){margin-block:0}
+.st main .st-wrap>.plate:has(>img.inlineArt){margin-top:var(--art-gap)}
+.st main .extraBoard.inlineSection>.inlineTitle{margin-bottom:clamp(16px,1.4vw,20px)}
+.st main :is(.plates,.realScreens,.spread){
+  margin:var(--art-gap) auto 0;
+  gap:var(--art-gap);
+  padding:0;
+}
+.st main .plates.balanced{
+  width:min(100%,calc(var(--combined)*var(--pair-height) + var(--art-gap)));
+  grid-template-columns:var(--tracks);
+}
+.st main .spread{
+  --spread-w:clamp(340px,46vw,554px);
+  grid-template-columns:minmax(0,var(--spread-w)) minmax(0,390px);
+  justify-content:center;align-items:center;gap:clamp(30px,4vw,64px);
+}
+.st.theme-feas main .spread{--spread-w:clamp(338px,46svh,456px)}
+.st main .spread>div{max-width:100%}
+.st main .realScreens,.st main .plates.booking{
+  display:grid;grid-template-columns:var(--tracks);align-items:start;
+  width:min(100%,calc(var(--screen-height)*var(--combined) + 2*var(--art-gap)));
+}
+.st main .plates.booking{
+  --art-gap:clamp(14px,1.8vw,26px);
+  width:min(100%,calc(370px*var(--combined) + 4*var(--art-gap)));
+}
+.st main :is(.realScreens,.plates.booking) figure{
+  margin:0;min-width:0;max-width:100%;width:100%;
+  display:block;grid-row:auto;
+}
+.st main .plates.booking .plate img.inlineArt,.st main .realScreens figure img.inlineArt{
+  width:100%;max-width:100%;height:auto;max-height:none;margin:0 auto;
+}
+.st main .st-wrap figure:has(img.inlineArt)>figcaption{
+  margin:var(--caption-gap) 0 0;max-width:100%;width:100%;padding:0;
+  font-size:14px;line-height:1.5;text-align:left;
+}
+@media (min-width:761px) and (max-width:979px){
+  .st main .plates.booking{display:flex;flex-wrap:wrap;justify-content:center;gap:28px var(--art-gap)}
+  .st main .plates.booking figure.plate{width:calc(var(--art-ratio)*min(44vw,382px))}
+}
+@media (max-width:760px){
+  body.st main{--art-gap:22px;--caption-gap:10px}
+  .st main :is(.plates.balanced,.spread,.realScreens,.plates.booking){
+    width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;
+    justify-items:center;
+  }
+  .st main .plates.balanced .plate,.st main .spread>.plate{
+    width:min(100%,calc(var(--art-ratio)*var(--board-height)));
+    margin-inline:auto;
+  }
+  .st main .spread>div{width:100%}
+  .st main .spread{gap:20px}
+  .st main .st-wrap .realScreens figure,.st main .plates.booking figure.plate{
+    width:min(100%,calc(var(--art-ratio)*clamp(400px,56svh,504px)));
+    margin-inline:auto;display:block;
+  }
+  .st main .st-wrap figure:has(img.inlineArt)>figcaption{font-size:13.5px}
+}
+

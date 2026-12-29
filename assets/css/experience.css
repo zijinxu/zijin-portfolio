@@ -1,0 +1,17 @@
+#about [data-experience="static"]{
+  cursor:auto!important;
+  gap:16px!important;
+  height:auto!important;
+  user-select:text!important;
+}
+#about [data-experience="static"] [data-framer-name="Secondary"] svg,
+#about [data-experience="static"]>[data-framer-name="Content"]{display:none!important}
+#about [data-experience="static"]>.role-description{
+  align-self:flex-start;flex:none;position:relative;margin:0;
+  width:100%;max-width:500px;white-space:normal;
+  font:400 16px/1.4 Inter,"Inter Placeholder",sans-serif;
+  letter-spacing:-.04em;color:rgb(109,109,109);text-align:left
+}
+@media(min-width:1200px){
+ #about [data-framer-name="Experience list"]{padding-top:96px}
+}

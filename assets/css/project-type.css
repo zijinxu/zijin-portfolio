@@ -1,0 +1,153 @@
+/* Apply line balancing within case studies only. Keep the navigation unbroken. */
+body.st #main :is(h1,h2,h3,h4,h5,h6,.one,.st-kicker,dt,dd,figcaption,.next>a),
+body.st #main :is(.studyHead,.chapterLead,.spread,.st-next-steps,.projectBrief,.researchMore,.st-principles,.studyNote) :is(p,li,b,strong),
+body.st #main .studyPlot :is(b,strong,small,span:not([class]),p,li,i),
+body.st #main :is(.studyNote aside,.focusLine strong,.premise,.sourceList p,.walkControl label),
+body.st #main :is(.studyData,.st-meta) :is(dd,th,td){
+  text-wrap:balance;
+}
+body.st #main .st-sec .studyHead h2{max-width:min(100%,38ch)}
+body.st #main p{ text-wrap:balance }
+body.st #main .keyCounts>div span{min-width:0;text-wrap:balance}
+@media(max-width:600px){
+  body.st #main .keyCounts{grid-template-columns:minmax(0,1fr);gap:10px}
+  body.st #main .keyCounts>div{display:grid;grid-template-columns:minmax(64px,22%) 1fr;gap:12px;align-items:center;padding-top:10px}
+  body.st #main .keyCounts>div span{font-size:14px}
+  body.st #main .keyCounts>div b{font-size:26px}
+  body.st #main .studyPlot .sampleRow{grid-template-columns:1fr}
+  body.st #main .studyPlot .forked>div{grid-template-columns:1fr;gap:12px}
+  body.st:is(.theme-rhythm,.theme-efficiency) #main .studyData :is(table,thead,tbody){display:block;width:100%}
+  body.st:is(.theme-rhythm,.theme-efficiency) #main .studyData thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body.st:is(.theme-rhythm,.theme-efficiency) #main .studyData tbody tr{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 0;border-top:1px solid var(--thin);gap:4px}
+  body.st:is(.theme-rhythm,.theme-efficiency) #main .studyData tbody :is(th,td){font-size:13px;border:0;padding:0;text-align:left}
+  body.st:is(.theme-rhythm,.theme-efficiency) #main .studyData tbody th{font-size:15px;margin-bottom:3px}
+  body.st:is(.theme-rhythm,.theme-efficiency) #main .studyData tbody td{display:flex;justify-content:space-between;gap:8px}
+  body.st:is(.theme-rhythm,.theme-efficiency) #main .studyData td:before{content:attr(data-column);color:var(--quiet);font-weight:400}
+}
+
+/* Leave short labels on one line when a narrow track would split them. */
+body.st:is(.theme-rhythm,.theme-efficiency) #main .studyData thead th{white-space:nowrap}
+body.st #main .studyPlot :is(.ticks span,.eventRail>span>span){white-space:nowrap}
+body.st #main .studyPlot .roleLane i{ text-wrap:balance }
+@media(max-width:1110px) and (min-width:951px){
+  body.st #main .milestones{display:grid;grid-template-columns:repeat(4,1fr);row-gap:22px}
+  body.st #main .milestones li:nth-child(4):before{display:none}
+}
+@media(max-width:930px) and (min-width:701px) {
+  body.st #main .roleLane i{font-size:14px}
+  body.st #main .giftFlow span{padding:13px 9px;font-size:14px}
+  body.st #main .walkControl{grid-template-columns:auto minmax(0,1fr) auto;gap:18px}
+  body.st #main .walkControl label{white-space:nowrap}
+  body.st #main .methodRow li{padding-right:0}
+  body.st #main .studyPlot .iconBand b{font-size:14px}
+  body.st #main .valuePlot .vb{font-size:14px}
+}
+@media(max-width:700px){
+  body.st #main .studyPlot .iconBand {
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:start;gap:20px 12px;
+  }
+  body.st #main .studyPlot .iconBand>div{flex:1 0 auto;min-width:calc(33.33% - 9px)}
+  body.st #main .studyPlot .iconBand b{white-space:nowrap}
+  body.st #main .st-hero h1{font-size:clamp(34px,10.2vw,42px)}
+  body.st.theme-beea #main .st-hero h1{font-size:min(9.4vw,42px)}
+  body.st #main .next a{font-size:clamp(24px,7.4vw,34px);gap:16px}
+}
+@media(max-width:400px){
+  body.st #main .st-meta{grid-template-columns:minmax(0,1fr);gap:12px}
+  body.st #main .st-meta>div{display:grid;grid-template-columns:28% 1fr;align-items:baseline;gap:10px}
+  body.st #main .st-meta dd{margin:0}
+  body.st #main .audiencePaths>div{font-size:13px;grid-template-columns:1fr 14px 1.17fr;column-gap:6px}
+  body.st #main .viz-matrix tbody th small{font-size:11.5px}
+  body.st #main .branchMap>div{grid-template-columns:1fr 1.37fr 1fr}
+  body.st #main .branchMap>div:before{left:14.8%;width:70.4%}
+  body.st #main .branchMap span{font-size:12px;letter-spacing:-.025em}
+}
+@media(max-width:359px){
+  body.st #main .merge>div{grid-template-columns:1fr}
+  body.st #main .viz-matrix tbody th{font-size:12px}
+  body.st #main .viz-matrix th:first-child{width:44%;padding-right:4px}
+  body.st #main .st-hero .one{font-size:18px}
+}
+
+@media (min-width:701px) and (max-width:799px){
+  body.st #main .iconBand{gap:10px}
+  body.st #main .studyPlot .iconBand b{white-space:nowrap;font-size:13.5px}
+  body.st #main .budgetDemo :is(.priceRow,.priceAxis){grid-template-columns:24% minmax(0,1fr) 15%;gap:3%}
+  body.st #main .nodePath li small{font-size:13px}
+  body.st #main .nodePath li{padding-right:10px}
+  body.st #main .forked strong{padding:14px 8px;font-size:15px}
+}
+
+
+/* PawPath phone studies. Keep the original screen area at its native ratio. */
+.st.theme-pawpath main .plates.handsets{
+  margin-top:clamp(42px,3.8vw,56px);
+  row-gap:40px;
+}
+.st.theme-pawpath main .plates.handsets .plate{
+  width:min(100%,calc(640px * 1353 / 2940));
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  grid-row:auto;
+  gap:24px;
+  container-type:inline-size;
+}
+.st.theme-pawpath main .plates.handsets .plate figcaption{
+  margin:0;
+  max-width:100%;
+  line-height:1.55;
+}
+.paw-device{
+  --rim:2.85cqw;
+  --edge:14.6cqw;
+  --art-radius:calc(var(--edge) - var(--rim));
+  display:block;
+  position:relative;
+  width:100%;
+  box-sizing:border-box;
+  padding:var(--rim);
+  border-radius:var(--edge);
+  background:linear-gradient(125deg,#44474a,#a9aaad 9%,#5a5c60 17%,#292b2d 42%,#85878a 75%,#44474b 93%,#a5a7a8);
+  box-shadow:inset 0 0 0 1px #56585b,inset 0 0 0 2px #ffffff54,
+    0 2px 4px #10171c12,0 12px 26px -9px #17201b2b;
+}
+.st.theme-pawpath main .plates.handsets .paw-device img.inlineArt{
+  display:block;
+  width:100%;max-width:100%;height:auto;max-height:none;
+  margin:0;
+  box-shadow:0 0 0 calc(var(--rim) - 2px) #101113;
+}
+.paw-device::before,.paw-device::after{
+  content:"";position:absolute;width:.82cqw;
+  border-radius:1.8px;
+  background:linear-gradient(to right,#57595a,#96989a 45%,#424548);
+}
+.paw-device::before{
+  right:calc(100% - .16cqw);top:18%;height:6.7%;
+  box-shadow:0 17.5cqw #67696b;
+}
+.paw-device::after{
+  left:calc(100% - .16cqw);top:27%;height:10%;
+}
+.paw-sensor{
+  position:absolute;top:6.65cqw;left:50%;transform:translateX(-50%);
+  width:26cqw;height:6.95cqw;border-radius:999px;
+  background:radial-gradient(circle at 85% 50%,#28354b 0.5cqw,#121722 1.25cqw,#08090a 1.6cqw);
+}
+@media(max-width:760px){
+  .st.theme-pawpath main .plates.handsets{margin-top:36px;row-gap:42px}
+  .st.theme-pawpath main .plates.handsets .plate{
+    width:min(100%,calc(560px * 1353 / 2940));gap:20px;
+  }
+}
+
+/* The opening shares the article grid, including its full-width original cover. */
+.st main .st-hero .st-cover{
+  width:100%;max-width:none;margin:clamp(24px,2.6vw,34px) 0 0;
+}
+.st main .st-hero .st-cover img{
+  display:block;width:100%;height:auto;max-height:none;object-fit:contain;
+}
+.st main .st-hero h1{max-width:100%}

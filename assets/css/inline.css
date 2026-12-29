@@ -1,0 +1,76 @@
+/* Artwork follows its intrinsic aspect ratio. No overlay or artificial mat. */
+.st .st-cover,.st .st-cover:has(img[src*="original"]),.st .plate,.st .st-fig,.realScreens figure,.visualStory .plate,.theme-visual .vw-also .thumb{
+ background:none;border:0;border-radius:0;padding:0;box-shadow:none;overflow:visible
+}
+.st .st-fig,.st .extraBoard>figure{margin:0}
+.st .st-cover img,body .plate img.inlineArt,body .st-fig img.inlineArt,body .realScreens img.inlineArt,.theme-visual .vw-also img{
+ display:block;width:100%;max-width:100%;height:auto;max-height:none;min-width:0;padding:0;margin:0;
+ object-fit:contain;object-position:center;transform:none;border:0;border-radius:0;box-shadow:none;background:none;cursor:auto
+}
+body .plate figcaption::after,body .realScreens figcaption::after,body .st-fig figcaption::after{content:none!important;display:none!important}
+body .plate figcaption,.st .st-fig figcaption,.st .realScreens figcaption{display:block;padding:0;margin:12px 0 0;line-height:1.5;color:#535659;text-wrap:pretty}
+body .plates,.realScreens{align-items:start}
+body .plates:is(.handsets,.booking,.six),body .realScreens{border:none;padding:0;margin-top:28px}
+body .plates:is(.handsets,.booking,.six) .plate,.realScreens figure{min-width:0}
+.st .st-wrap>.plate,.visualStory>.plate{margin-top:24px}
+body .plates:is(.handsets,.booking,.six) img.inlineArt,body .realScreens img.inlineArt{width:auto;max-height:640px;margin-inline:auto}
+@media(min-width:761px){
+  body .plates.balanced{grid-template-columns:var(--pair)}
+  body .plates.wide:not(.balanced){align-items:end}
+  body .plates:is(.handsets,.booking,.six) .plate,.realScreens figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:12px;align-items:start}
+  body .plates:is(.handsets,.booking,.six) figcaption,.st .realScreens figcaption{margin:0}
+  body .plates:is(.handsets,.booking,.six) img.inlineArt,body .realScreens img.inlineArt{align-self:center}
+}
+.st .inlineSection:not(.studyData),.st .researchMore+.inlineSection{
+ width:100%;border:0;margin:clamp(32px,3.4vw,48px) 0 0;padding:0;min-width:0;max-width:none
+}
+.st .inlineSection>.inlineTitle{font:600 clamp(19px,1.6vw,23px)/1.3 Inter,Arial,sans-serif;color:var(--chart);margin:0 0 18px;letter-spacing:-.024em;text-wrap:pretty}
+.st .inlineSection.researchMore>div{padding:0}
+.st .inlineSection.researchMore>div>:first-child,.st .inlineSection.rules .st-principles{margin-top:0}
+.st .inlineSection.researchMore>div>:last-child,.st .inlineSection.rules .st-principles{margin-bottom:0}
+.st .inlineSection .sourceList+.sourceList,.st .inlineSection .sourceList+.studyNote{margin-top:26px}
+.st .inlineSection .sourceList{gap:20px var(--space)}
+.st .inlineSection .sourceList>div{min-width:0}
+.st .inlineSection .sourceList b{font-size:17px;line-height:1.34;letter-spacing:-.018em;margin:0 0 7px}
+.st .inlineSection .sourceList p{line-height:1.54;text-wrap:pretty;margin:0}
+.st .st-sec:has(.rules){padding-top:0}
+.st .rules .st-principles{gap:var(--space)}
+.st .rules .st-principles li{border-color:var(--thin)}
+.st .inlineSection.studyData{margin:16px 0 0;max-width:100%;width:100%}
+.st .studyFig .studyData table{width:100%;margin:0;font-size:14px;line-height:1.4;letter-spacing:-.01em}
+.st .studyFig .studyData :is(th,td){min-width:0;padding:10px 8px;background:transparent;font-variant-numeric:tabular-nums}
+.st .studyFig .studyData :is(th,td):first-child{padding-left:0}
+.st .studyFig .studyData :is(th,td):last-child{padding-right:0;text-align:right}
+.st .studyFig .studyData thead th{color:var(--quiet);font-weight:500;border-top:1px solid var(--thin)}
+.st .studyFig .studyData tbody td:last-child{color:var(--chart);font-weight:600}
+.st :is(#event-materials,#app-comparison,#print-to-digital){scroll-margin-top:88px}
+@media(max-width:760px){
+  body .plates.balanced,.st .plates.wide,.visualStory .plates.wide,body .plates:is(.handsets,.booking,.six),body .realScreens{grid-template-columns:minmax(0,1fr);gap:30px}
+  body .plates:is(.handsets,.booking,.six) figure.plate,body .realScreens figure{display:block;max-width:100%;width:100%;margin:0}
+  body .plates:is(.handsets,.booking,.six) img.inlineArt,body .realScreens img.inlineArt{max-height:560px;max-width:min(100%,305px);width:auto}
+  body .plates:is(.handsets,.booking,.six) figcaption,.st .realScreens figcaption{margin:12px 0 0}
+  .st .inlineSection>.inlineTitle{margin-bottom:14px}
+  .st .studyFig .studyData table{font-size:13px}
+  .st .studyFig .studyData :is(th,td){padding:9px 4px}
+  .st .inlineSection .sourceList{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .st .studyFig .studyData table{font-size:12.5px}
+  .st .studyFig .studyData :is(th,td){padding-inline:3px}
+}
+@media(max-width:380px){
+ .st .studyFig .studyData table{font-size:12px}
+ .st .studyFig .studyData :is(th,td){padding-inline:2px}
+ .st.theme-rhythm .studyFig .studyData :is(td,th){font-size:11.5px;overflow-wrap:anywhere}
+}
+
+/* Set the width before a lazy image loads, so its reserved height is stable. */
+body .plates:is(.handsets,.booking,.six) img.inlineArt,body .realScreens img.inlineArt{width:min(100%,calc(640px * var(--ratio)));max-height:none}
+.theme-visual .vw-also a{grid-template-columns:minmax(0,1fr);min-width:0}
+.theme-visual .vw-also .thumb{width:100%;min-width:0;aspect-ratio:auto}
+.theme-visual .vw-also .thumb img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+@media(max-width:760px){
+ body .plates:is(.handsets,.booking,.six) img.inlineArt,body .realScreens img.inlineArt{width:min(100%,305px,calc(560px * var(--ratio)))}
+}
+.home .tiles a.tile .photo{background:transparent;padding:0;box-shadow:none;border:0}
+.home .tiles a.tile .photo img{position:static;width:100%;height:100%;object-fit:contain;object-position:center;transform:none;padding:0}
