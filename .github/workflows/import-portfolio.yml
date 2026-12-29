@@ -1,0 +1,44 @@
+name: Import verified portfolio archive
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-portfolio.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the original ZIP from this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0 -R "$GITHUB_REPOSITORY" -p zijin-portfolio.zip -D "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          echo 'f516feace107ec9dabc6f12a55f2828f01387efe2f3d79e430da92f36b0f0971  zijin-portfolio.zip' | sha256sum -c -
+      - name: Verify and import the 223 website files
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(Path(os.environ["RUNNER_TEMP"]) / "zijin-portfolio.zip") as archive:
+              files = sorted(Path(i.filename) for i in archive.infolist() if not i.is_dir())
+              assert len(files) == len(set(files)) == 223 and Path("index.html") in files
+              for p in files:
+                  assert not p.is_absolute() and all(not part.startswith(".") for part in p.parts)
+                  assert not p.exists() and p.resolve().is_relative_to(Path.cwd())
+              for p in files:
+                  archive.extract(p.as_posix())
+          manifest = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.as_posix()}\n" for p in files)
+          assert hashlib.sha256(manifest.encode()).hexdigest() == "0245968b6df4f838e4ec14a7d7e7c800427dfb815feb6c8c3cf3586ffde6230a"
+          print("Verified all 223 portfolio files against the local copy.")
+          PY
+          touch .nojekyll
+          git add -- .nojekyll assets projects index.html works.html contact.html beea-bilingual-early-educators-alliance.html
+          test "$(git diff --cached --name-only | wc -l)" -eq 224
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Add portfolio website from the verified v1.0.0 archive"
+          git push origin HEAD:main
